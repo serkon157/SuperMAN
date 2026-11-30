@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Проєкт «СуперМАН» — Презентація та доповідь (UA / EN) | Active4th</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 280px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .doc-header {
+      border-bottom: var(--rule);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tag-pill--neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-pill--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .doc-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md);
+      max-width: 28ch;
+      color: var(--on-surface);
+    }
+    .doc-title strong {
+      font-weight: 600;
+    }
+    .doc-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile--active {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Left Rail (Aside) */
+    .slide-rail {
+      align-self: start;
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .rail-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .rail-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      margin-top: var(--space-xs);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .rail-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    .rail-nav-item + .rail-nav-item {
+      border-top: var(--rule);
+    }
+    .rail-nav-btn {
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid transparent;
+      padding: var(--space-sm) var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 18px;
+      gap: var(--space-xs);
+      align-items: start;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .rail-nav-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .rail-nav-btn.is-active {
+      border-left: var(--indicator);
+      background: var(--background);
+      font-weight: 600;
+    }
+    .rail-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: 2px;
+    }
+    .rail-nav-btn.is-active .rail-num {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .rail-title {
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .rail-check {
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    /* Main Control Toolbar (always visible across desktop & mobile) */
+    .control-bar {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      margin-bottom: var(--space-xl);
+      border-bottom: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-radius: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+    .btn--secondary {
+      background: var(--background);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--tab {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+    }
+    .btn--tab.is-active {
+      border-color: var(--outline-variant);
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .select-field {
+      min-height: 44px;
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      font-size: 0.875rem;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* Quick Slide Stepper Strip */
+    .stepper-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+    .stepper-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: auto;
+    }
+
+    /* Slides Stack */
+    .slides-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Slide Card */
+    .slide-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-top: var(--indicator);
+      container-type: inline-size;
+      scroll-margin-top: var(--space-lg);
+    }
+    .slide-card.is-hidden {
+      display: none;
+    }
+
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .slide-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .slide-index-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .slide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rehearse-label {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--rule);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .rehearse-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Bilingual & Single-Language Headings */
+    .slide-titles {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .slide-title-ua,
+    .slide-title-en {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .slide-title-ua strong,
+    .slide-title-en strong {
+      font-weight: 600;
+    }
+    .slide-title-en--sub {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Theses Grid */
+    .lang-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @container (min-width: 720px) {
+      .lang-columns--dual {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .content-layer {
+      background: var(--background);
+      padding: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .content-layer--en {
+      border-left-color: var(--data-2);
+    }
+    .content-layer--ua {
+      border-left-color: var(--primary);
+    }
+    .layer-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .thesis-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+    .thesis-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .thesis-sublist {
+      margin-top: var(--space-xs);
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Visual / Interactive Anchor Box inside Slide */
+    .anchor-box {
+      margin-top: var(--space-lg);
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .anchor-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .anchor-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Speaker Script Section */
+    .speaker-section {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+    .speaker-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .speaker-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speaker-card {
+      background: var(--background);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .speaker-card--en {
+      border-left-color: var(--data-2);
+    }
+    .speaker-quote {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.62;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .speaker-meta {
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Tables (Carbon) */
+    .carbon-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .carbon-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Interactive Diagram & Case Grids */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .flow-step {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: 2px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .flow-step--focal {
+      border-top-color: var(--primary);
+    }
+    .flow-step--data2 {
+      border-top-color: var(--data-2);
+    }
+    .flow-step--data3 {
+      border-top-color: var(--data-3);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .stacked-bar {
+      height: 28px;
+      display: flex;
+      width: 100%;
+      background: var(--surface-container-high);
+    }
+    .seg-routine {
+      background: var(--data-context);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-xs);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-digital {
+      background: var(--data-3);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-xs);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-mentor {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-xs);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Interactive Method Cards */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .method-card {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+    .method-card--inst {
+      border-left-color: var(--data-2);
+    }
+    .method-card.is-filtered-out {
+      display: none;
+    }
+
+    /* Footer */
+    .doc-footer {
+      max-width: 1360px;
+      margin: var(--space-2xl) auto 0;
+      padding: var(--space-lg);
+      border-top: var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Language Visibility Rules */
+    body[data-lang="ua"] [data-block-lang="en"] { display: none !important; }
+    body[data-lang="en"] [data-block-lang="ua"] { display: none !important; }
+
+    /* Toast feedback inline */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1em;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      aside { display: none; }
+      body { padding: var(--space-xs); }
+      .doc-header { padding: var(--space-md) var(--space-sm); }
+      .slide-card { padding: var(--space-md); }
+      .bar-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-lang="dual" data-view="stream">
+
+  <header class="doc-header">
+    <div class="header-meta-row">
+      <span class="tag-pill">ACTIVE4TH</span>
+      <span class="tag-pill tag-pill--neutral">МАН УКРАЇНИ · JAS UKRAINE</span>
+      <span class="mono-label" data-i18n-ua="ХІМІЯ ТА ХІМІЧНА ІНЖЕНЕРІЯ · 14 СЛАЙДІВ" data-i18n-en="CHEMISTRY & CHEMICAL ENGINEERING · 14 SLIDES">ХІМІЯ ТА ХІМІЧНА ІНЖЕНЕРІЯ · 14 СЛАЙДІВ</span>
+    </div>
+
+    <h1 class="doc-title" id="hero-title">
+      <span data-block-lang="ua">Концептуальний проєкт освітньої програми <strong>«СуперМАН»</strong></span>
+      <span data-block-lang="en">Conceptual Framework of the <strong>“SuperMAN”</strong> Educational Program</span>
+    </h1>
+
+    <p class="doc-lede">
+      <span data-block-lang="ua">Інтерактивна презентація та структурований текст доповіді спікера у 14 слайдах: від першого лабораторного кроку школяра-новачка до магістерського дослідження та міжнародних ґрантів Erasmus+.</span>
+      <span data-block-lang="en">Interactive 14-slide presentation and speaker dossier: bridging novice high-school researchers and master’s-level chemical engineering within the international Active4th ecosystem.</span>
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-tile kpi-tile--active">
+        <span class="mono-label" data-i18n-ua="СТРУКТУРА ПРЕЗЕНТАЦІЇ" data-i18n-en="PRESENTATION SCOPE">СТРУКТУРА ПРЕЗЕНТАЦІЇ</span>
+        <span class="kpi-value">14</span>
+        <span class="kpi-caption" data-i18n-ua="Слайди з двомовними текстами виступу" data-i18n-en="Slides with bilingual speaker scripts">Слайди з двомовними текстами виступу</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label" data-i18n-ua="ОСВІТНЯ ТРАЄКТОРІЯ" data-i18n-en="ACADEMIC CONTINUUM">ОСВІТНЯ ТРАЄКТОРІЯ</span>
+        <span class="kpi-value" data-i18n-ua="МАН → Магістр" data-i18n-en="JAS → MSc">МАН → Магістр</span>
+        <span class="kpi-caption" data-i18n-ua="Наскрізний трек залучення молоді" data-i18n-en="End-to-end research progression">Наскрізний трек залучення молоді</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label" data-i18n-ua="МЕТОДОЛОГІЯ ДЖЕРЕЛ" data-i18n-en="SOURCE ARCHITECTURE">МЕТОДОЛОГІЯ ДЖЕРЕЛ</span>
+        <span class="kpi-value" data-i18n-ua="3 рівні" data-i18n-en="3 Tiers">3 рівні</span>
+        <span class="kpi-caption" data-i18n-ua="Патенти, фундамент, світові цитування" data-i18n-en="Patents, fundamentals, global citations">Патенти, фундамент, світові цитування</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label" data-i18n-ua="ОРІЄНТОВНИЙ РЕГЛАМЕНТ" data-i18n-en="ESTIMATED DELIVERY">ОРІЄНТОВНИЙ РЕГЛАМЕНТ</span>
+        <span class="kpi-value" id="total-duration-kpi">~9 хв</span>
+        <span class="kpi-caption" data-i18n-ua="Повний виступ за текстом спікера" data-i18n-en="Full speaker report delivery time">Повний виступ за текстом спікера</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside class="slide-rail" aria-label="Навігація за слайдами">
+      <div class="rail-panel">
+        <div class="rail-panel-head">
+          <span class="mono-label" data-i18n-ua="ПРОГРЕС РЕПЕТИЦІЇ" data-i18n-en="REHEARSAL PROGRESS">ПРОГРЕС РЕПЕТИЦІЇ</span>
+          <span class="mono-label" id="rehearsal-counter">0 / 14</span>
+        </div>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="rehearsal-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="rail-panel">
+        <div class="rail-panel-head">
+          <span class="mono-label" data-i18n-ua="ЗМІСТ (14 СЛАЙДІВ)" data-i18n-en="CONTENTS (14 SLIDES)">ЗМІСТ (14 СЛАЙДІВ)</span>
+          <span class="mono-label" id="active-slide-badge">01/14</span>
+        </div>
+        <ul class="rail-nav-list" id="rail-nav-list">
+          <!-- Populated cleanly via JS -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Presentation & Speaker Workspace -->
+    <main id="main-workspace">
+      <!-- Control Toolbar (accessible on all viewports) -->
+      <section class="control-bar" aria-label="Панель керування мовою та навігацією">
+        <div class="control-row">
+          <div class="control-group">
+            <span class="mono-label" data-i18n-ua="МОВНИЙ РЕЖИМ ПЕРЕГЛЯДУ" data-i18n-en="LANGUAGE DISPLAY MODE">МОВНИЙ РЕЖИМ ПЕРЕГЛЯДУ</span>
+            <div class="btn-group" role="group" aria-label="Вибір мови">
+              <button type="button" class="btn btn--tab is-active" id="lang-btn-dual" onclick="setLangMode('dual')">
+                <i data-lucide="columns-2" width="16" height="16"></i>
+                <span>Двомовний (UA + EN)</span>
+              </button>
+              <button type="button" class="btn btn--tab" id="lang-btn-ua" onclick="setLangMode('ua')">
+                <span>Українська (UA)</span>
+              </button>
+              <button type="button" class="btn btn--tab" id="lang-btn-en" onclick="setLangMode('en')">
+                <span>English (EN)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="mono-label" data-i18n-ua="РЕЖИМ ПОКАЗУ" data-i18n-en="VIEW MODE">РЕЖИМ ПОКАЗУ</span>
+            <div class="btn-group" role="group" aria-label="Режим показу">
+              <button type="button" class="btn btn--tab is-active" id="view-btn-stream" onclick="setViewMode('stream')">
+                <i data-lucide="list" width="16" height="16"></i>
+                <span data-i18n-ua="Усі слайди" data-i18n-en="All Slides">Усі слайди</span>
+              </button>
+              <button type="button" class="btn btn--tab" id="view-btn-deck" onclick="setViewMode('deck')">
+                <i data-lucide="presentation" width="16" height="16"></i>
+                <span data-i18n-ua="Послайдово" data-i18n-en="Slide Deck">Послайдово</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="block-filter-select" class="mono-label" data-i18n-ua="ТЕМАТИЧНИЙ БЛОК" data-i18n-en="THEMATIC BLOCK">ТЕМАТИЧНИЙ БЛОК</label>
+            <select id="block-filter-select" class="select-field" onchange="setBlockFilter(this.value)">
+              <option value="all">Усі 14 слайдів / All 14 Slides</option>
+              <option value="vision">I. Візія та ролі (1–5) / Vision &amp; Roles</option>
+              <option value="methodology">II. Методологія та кейс (6–8) / Methodology &amp; Case</option>
+              <option value="digital">III. ШІ та регламент (9–10) / AI &amp; Protocol</option>
+              <option value="scale">IV. Дорожня карта й ґранти (11–14) / Roadmap &amp; Grants</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stepper-strip">
+          <span class="stepper-status" id="stepper-status-text">Слайд 01 з 14 · Клавіші ← / → для переходу</span>
+          <div class="btn-group">
+            <button type="button" class="btn" id="prev-slide-btn" onclick="stepSlide(-1)">
+              <i data-lucide="chevron-left" width="16" height="16"></i>
+              <span data-i18n-ua="Попередній" data-i18n-en="Previous">Попередній</span>
+            </button>
+            <label for="quick-jump-select" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Перейти до слайду</label>
+            <select id="quick-jump-select" class="select-field" onchange="jumpToSlide(Number(this.value))" aria-label="Швидкий перехід до слайду">
+              <!-- Populated by JS -->
+            </select>
+            <button type="button" class="btn btn--primary" id="next-slide-btn" onclick="stepSlide(1)">
+              <span data-i18n-ua="Наступний" data-i18n-en="Next">Наступний</span>
+              <i data-lucide="chevron-right" width="16" height="16"></i>
+            </button>
+            <button type="button" class="btn btn--secondary" onclick="exportFullScript()">
+              <i data-lucide="download" width="16" height="16"></i>
+              <span data-i18n-ua="Експорт доповіді (.txt)" data-i18n-en="Export Script (.txt)">Експорт доповіді (.txt)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- All 14 Structured Slide Cards -->
+      <div class="slides-stream" id="slides-stream">
+        <!-- Rendered from structured bilingual dataset via JS -->
+      </div>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    <div>
+      <span class="mono-label">ДЖЕРЕЛА ТА КОНТЕКСТ / SOURCES &amp; CONTEXT:</span>
+      <span data-i18n-ua="План доповіді та презентації концептуального проєкту «СуперМАН» у межах міжнародної освітньої програми Active4th (14 слайдів)." data-i18n-en="Presentation plan and speaker script for the “SuperMAN” conceptual educational project within the international Active4th program (14 slides).">План доповіді та презентації концептуального проєкту «СуперМАН» у межах міжнародної освітньої програми Active4th (14 слайдів).</span>
+    </div>
+    <div class="mono-label">ACTIVE4TH · SUPERMAN-JAS · 2026</div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const SLIDES_DATA = [
+      {
+        id: 1,
+        block: `vision`,
+        blockUa: `Блок I · Візія та ролі`,
+        blockEn: `Block I · Vision & Roles`,
+        titleUa: `Стратегічне обґрунтування та візія проєкту <strong>«СуперМАН»</strong>`,
+        titleEn: `Strategic Rationale and Vision of the <strong>“SuperMAN”</strong> Project`,
+        thesesUa: [
+          `Переосмислення науково-дослідної роботи молоді у галузі хімії та хімічної інженерії.`,
+          `Інтеграція проєкту як адаптивного компонента міжнародної освітньої програми <strong>Active4th</strong>.`,
+          `Побудова наскрізного навчально-наукового треку: від шкільної лави до вищої школи.`
+        ],
+        thesesEn: [
+          `Rethinking youth research engagement in chemistry and chemical engineering.`,
+          `Integrating the project as an adaptive component of the international <strong>Active4th</strong> educational program.`,
+          `Building a continuous academic-research track: from secondary school to higher education.`
+        ],
+        speechUa: `«Шановні колеги! Сучасні системні виклики у хіміко-технологічній освіті вимагають докорінного оновлення підходів до залучення молоді в науку. Проєкт «СуперМАН» розроблено у межах міжнародної освітньої програми Active4th. Його головна візія — вибудувати наскрізний дослідницький шлях, який починається з перших кроків у науці та послідовно веде здобувача від учня ліцею до бакалавра та магістра.»`,
+        speechEn: `“Dear colleagues! Today’s systemic challenges in chemical and technological education demand a fundamental renewal of how we bring young people into science. The ‘SuperMAN’ project has been developed within the international Active4th educational program. Its core vision is to construct an end-to-end research pathway that begins with a learner’s very first steps in science and guides them consistently from a lyceum student to a bachelor’s and master’s researcher.”`,
+        anchorType: `pipeline`
+      },
+      {
+        id: 2,
+        block: `vision`,
+        blockUa: `Блок I · Візія та ролі`,
+        blockEn: `Block I · Vision & Roles`,
+        titleUa: `МАН та екосистема Active4th: <strong>Від новачка-школяра до магістра</strong>`,
+        titleEn: `JAS (MAN) &amp; Active4th Ecosystem: <strong>From School Novice to Master’s Level</strong>`,
+        thesesUa: [
+          `<strong>Розшифровка: МАН — Мала академія наук</strong> (державна система залучення школярів в Україні до науково-дослідницької діяльності).`,
+          `<strong>Робота з новачками:</strong> Залучення школярів та ліцеїстів як <em>повних новачків</em>, які ще не мають базового лабораторного досвіду.`,
+          `<strong>Масштабованість:</strong> Гнучке розширення складності матеріалу від школяра до рівнів бакалавра та магістра.`,
+          `<strong>Універсальність у Active4th:</strong> Заміна вузького модуля <em>WTiM</em> на варіативну платформу для будь-якого хімічного профілю кафедри.`
+        ],
+        thesesEn: [
+          `<strong>Acronym: MAN / JAS — Junior Academy of Sciences</strong> (Ukraine’s national system for engaging school students in scientific research).`,
+          `<strong>Onboarding complete novices:</strong> Engaging school and lyceum students who have no prior laboratory experience.`,
+          `<strong>Scalability:</strong> Flexible expansion of material complexity from high-school experiments up to bachelor’s and master’s research.`,
+          `<strong>Universality in Active4th:</strong> Replacing the narrow <em>WTiM</em> module with a versatile platform adaptable to any chemistry department specialization.`
+        ],
+        speechUa: `«Ключовим осередком роботи зі школярами в Україні є МАН — Мала академія наук. Школярі та ліцеїсти приходять сюди як повні новачки у науці — без досвіду роботи в хімічних лабораторіях чи глибоких спеціальних знань. Проєкт «СуперМАН» у межах програми Active4th створює універсальну альтернативу вузькоспеціалізованим модулям водоочищення. Це дає змогу випусковим кафедрам підхоплювати новачків, надавати їм зрозумілий старт і масштабувати рівень складності досліджень від шкільного експерименту до бакалаврських та магістерських робіт.»`,
+        speechEn: `“The cornerstone institution for working with school students in Ukraine is MAN — the Junior Academy of Sciences. Students enter it as complete novices in science, without prior laboratory skills or specialized knowledge. Within Active4th, the ‘SuperMAN’ project establishes a universal alternative to narrowly focused water-treatment modules. This enables graduating departments to onboard beginners, give them a clear starting point, and scale research complexity from a school-level experiment to bachelor’s and master’s theses.”`,
+        anchorType: `ecosystem`
+      },
+      {
+        id: 3,
+        block: `vision`,
+        blockUa: `Блок I · Візія та ролі`,
+        blockEn: `Block I · Vision & Roles`,
+        titleUa: `Трансформація ролі здобувача: <strong>Від «лаборанта» до свідомого дослідника</strong>`,
+        titleEn: `Transforming the Learner’s Role: <strong>From “Lab Technician” to Conscious Researcher</strong>`,
+        thesesUa: [
+          `<strong>Проблема:</strong> Початківець-школяр часто виконує механічну роль «лаборанта» (зважування чи титрування за інструкцією без розуміння фізико-хімічної суті).`,
+          `<strong>Рішення «СуперМАН»:</strong> Впровадження <strong>адаптивних освітніх траєкторій</strong> (рух за принципом «від практики до теорії»).`,
+          `<strong>Формування суб'єктності:</strong> Перетворення початківця на свідомого дослідника.`
+        ],
+        thesesEn: [
+          `<strong>Problem:</strong> A novice student is often reduced to a mechanical “lab technician” role (weighing or titrating by rote without grasping physicochemical meaning).`,
+          `<strong>The “SuperMAN” solution:</strong> Implementing <strong>adaptive educational trajectories</strong> built on a “practice-to-theory” principle.`,
+          `<strong>Building researcher agency:</strong> Transforming a beginner into an autonomous, conscious scientist.`
+        ],
+        speechUa: `«Традиційно школяр чи студент молодших курсів у лабораторії виконує рутинну функцію «лаборанта» — робить вимірювання за алгоритмом, не розуміючи фізико-хімічної суті й прикладного значення реакцій. Концепція «СуперМАН» змінює це через адаптивні освітні траєкторії: здобувач рухається від експерименту до фундаментальної теорії та розуміння промислового застосування, перетворюючись із механічного виконавця на свідомого науковця.»`,
+        speechEn: `“Traditionally, a high-school student or junior undergraduate in a laboratory performs the routine function of a ‘lab technician’ — taking measurements by an algorithm without understanding the physicochemical essence or industrial relevance of reactions. The ‘SuperMAN’ concept changes this through adaptive learning trajectories: the learner progresses from hands-on experiment to fundamental theory and industrial context, evolving from a mechanical executor into a conscious scientist.”`,
+        anchorType: `learner-toggle`
+      },
+      {
+        id: 4,
+        block: `vision`,
+        blockUa: `Блок I · Візія та ролі`,
+        blockEn: `Block I · Vision & Roles`,
+        titleUa: `Зміна ролі наукового керівника: <strong>Від повторення інструкцій до стратегічного менторства</strong>`,
+        titleEn: `Shifting the Supervisor’s Role: <strong>From Repeating Instructions to Strategic Mentorship</strong>`,
+        thesesUa: [
+          `Звільнення викладача від рутинного щоразового пояснення базових інструкцій.`,
+          `Переваги одноразової діджиталізації навчальних матеріалів кафедри.`,
+          `Переорієнтація часового ресурсу викладача на стратегічне менторство.`
+        ],
+        thesesEn: [
+          `Relieving faculty from repeatedly explaining basic laboratory instructions to every new cohort.`,
+          `Compound benefits of one-time digitalization of departmental teaching materials.`,
+          `Reallocating faculty time toward high-value strategic mentorship and hypothesis guidance.`
+        ],
+        speechUa: `«Одночасно з трансформацією ролі здобувача змінюється і роль наукового керівника. Завдяки діджиталізації базового навчального контенту викладачу більше не потрібно щоразу повторювати початківцям елементарні інструкції та правила. Одноразово оцифрований матеріальний масив вивільняє дорогоцінний час науковця для стратегічного менторства, обговорення складних гіпотез та коригування напрямків наукового пошуку.»`,
+        speechEn: `“Alongside the transformation of the learner’s role, the role of the academic supervisor shifts as well. By digitalizing foundational educational content, instructors no longer need to repeat elementary procedures and safety rules for every beginner. A one-time digitalized body of materials frees up valuable faculty time for strategic mentorship, discussing complex hypotheses, and steering the direction of scientific inquiry.”`,
+        anchorType: `mentor-bars`
+      },
+      {
+        id: 5,
+        block: `vision`,
+        blockUa: `Блок I · Візія та ролі`,
+        blockEn: `Block I · Vision & Roles`,
+        titleUa: `Порівняльна матриця: <strong>Традиційна модель МАН vs Модель «СуперМАН»</strong>`,
+        titleEn: `Comparative Matrix: <strong>Traditional JAS Model vs. “SuperMAN” Model</strong>`,
+        thesesUa: [
+          `Порівняння моделей за рівнем залученості, розумінням контексту та обсягом теорії.`,
+          `Повна суб'єктність дослідника замість виконання фрагментарних вказівок.`,
+          `Ефективність використання кафедральних ресурсів.`
+        ],
+        thesesEn: [
+          `Comparing both models across learner engagement, context comprehension, and theoretical depth.`,
+          `Full researcher agency replacing fragmented, step-by-step execution.`,
+          `Optimized efficiency of departmental time and laboratory resources.`
+        ],
+        speechUa: `«На цьому слайді наведено порівняльну матрицю двох моделей. Якщо в традиційній системі залучення школярів МАН орієнтоване на механічне виконання маніпуляцій із фрагментарним розумінням теорії, то модель «СуперМАН» формує свідомого дослідника з перших кроків. Ми надаємо початківцю цілісну картину теми, а науковому керівникові — оптимізований інструмент проведення досліджень.»`,
+        speechEn: `“This slide presents a comparative matrix of the two models. Whereas the traditional JAS engagement model focuses on mechanical manipulations with fragmented theoretical understanding, the ‘SuperMAN’ model cultivates a conscious researcher from day one. We provide beginners with a holistic view of their topic, and supervisors with a streamlined framework for conducting research.”`,
+        anchorType: `matrix-table`
+      },
+      {
+        id: 6,
+        block: `methodology`,
+        blockUa: `Блок II · Методологія та кейс`,
+        blockEn: `Block II · Methodology & Case`,
+        titleUa: `Архітектура та методологія <strong>науково-дослідних міні-курсів</strong>`,
+        titleEn: `Architecture and Methodology of <strong>Research Mini-Courses</strong>`,
+        thesesUa: [
+          `Декомпозиція складних наукових напрямків кафедр на доступні міні-курси для новачків.`,
+          `<strong>3-рівневий алгоритм формування джерел:</strong><ol class="thesis-sublist"><li>Власні публікації та патенти автора (прикладний рівень).</li><li>Фундаментальні праці (теоретична база).</li><li>Зовнішні дослідження, що цитують кафедру (світовий контекст).</li></ol>`
+        ],
+        thesesEn: [
+          `Decomposing complex departmental research domains into accessible mini-courses for novices.`,
+          `<strong>3-tier source curation algorithm:</strong><ol class="thesis-sublist"><li>Author’s own publications and patents (applied level).</li><li>Foundational textbooks and monographs (theoretical base).</li><li>External studies citing the department’s work (global scientific context).</li></ol>`
+        ],
+        speechUa: `«Методична основа проєкту — це розбиття складних наукових напрямків кафедр на компактні авторські міні-курси. Джерельна база кожного курсу будується за чітким 3-рівневим алгоритмом: від власних патентів і статей викладача — через фундаментальні підручники — до міжнародних праць, які посилаються на дослідження кафедри. Це дає змогу навіть школяру-новачкові зрозуміти світовий контекст своєї першої лабораторної роботи.»`,
+        speechEn: `“The methodological core of the project is breaking complex departmental research tracks down into compact, author-led mini-courses. Each course’s source base is assembled using a clear 3-tier algorithm: starting from the instructor’s own patents and papers, passing through fundamental textbooks, and extending to international studies that cite the department’s research. This allows even a high-school novice to grasp the global context of their very first lab experiment.”`,
+        anchorType: `three-tier`
+      },
+      {
+        id: 7,
+        block: `methodology`,
+        blockUa: `Блок II · Методологія та кейс`,
+        blockEn: `Block II · Methodology & Case`,
+        titleUa: `Єдине аналітичне та <strong>фізико-хімічне поле методів</strong>`,
+        titleEn: `Unified Analytical and <strong>Physicochemical Field of Methods</strong>`,
+        thesesUa: [
+          `Спільний аналітичний модуль для всіх хімічних спеціалізацій (органіка, полімери, електрохімія, каталіз).`,
+          `Класичні хімічні методи: титриметрія та гравіметрія.`,
+          `Фізико-хімічний та інструментальний аналіз: РФА, електронна мікроскопія, хроматографія, спектрофотометрія, імпедансна спектроскопія.`
+        ],
+        thesesEn: [
+          `A shared analytical module across all chemistry specializations (organic, polymers, electrochemistry, catalysis).`,
+          `Classical chemical methods: titrimetry and gravimetry.`,
+          `Physicochemical and instrumental analysis: XRD, electron microscopy, chromatography, spectrophotometry, and electrochemical impedance spectroscopy.`
+        ],
+        speechUa: `«Незалежно від того, чи вивчає здобувач сорбенти, чи протикорозійні покриття, йому потрібен інструментарій верифікації. Для цього у проєкті сформовано єдине аналітичне та фізико-хімічне поле методів. Воно об'єднує класичні титриметричні й гравіметричні методи з інструментальним аналізом — рентгенофазовим аналізом, електронною мікроскопією та хроматографією, навчаючи юного дослідника свідомо обирати метод перевірки своїх результатів.»`,
+        speechEn: `“Whether a student is studying sorbents or anti-corrosion coatings, they need reliable verification tools. To support this, the project establishes a unified analytical and physicochemical field of methods. It bridges classical titrimetry and gravimetry with instrumental techniques — X-ray diffraction, electron microscopy, and chromatography — training young researchers to intentionally choose the right method to validate their results.”`,
+        anchorType: `methods-explorer`
+      },
+      {
+        id: 8,
+        block: `methodology`,
+        blockUa: `Блок II · Методологія та кейс`,
+        blockEn: `Block II · Methodology & Case`,
+        titleUa: `Практичний кейс: <strong>Модуль «Водопідготовка в енергетиці»</strong>`,
+        titleEn: `Practical Case Study: <strong>“Water Treatment in Power Engineering” Module</strong>`,
+        thesesUa: [
+          `<strong>1 етап:</strong> Визначення базових аналітичних показників якості води (твердість, лужність, pH) школярем-новачком.`,
+          `<strong>2 етап:</strong> Постановка термічних експериментів у термостатах та автоклавах високого тиску.`,
+          `<strong>3 етап:</strong> Математично-аналітична обробка результатів (індекси стабільності та накипоутворення).`,
+          `<strong>4 етап:</strong> Інтерпретація результатів у контексті реальної проблематики ТЕС та АЕС (рівень бакалавра/магістра).`
+        ],
+        thesesEn: [
+          `<strong>Stage 1:</strong> Determining baseline water-quality parameters (hardness, alkalinity, pH) by a high-school novice.`,
+          `<strong>Stage 2:</strong> Running thermal experiments in thermostats and high-pressure autoclaves.`,
+          `<strong>Stage 3:</strong> Mathematical and analytical data processing (water stability and scaling indices).`,
+          `<strong>Stage 4:</strong> Interpreting findings in the context of real TPP and NPP boiler operations (bachelor’s/master’s level).`
+        ],
+        speechUa: `«Розглянемо практичний приклад — модуль «Водопідготовка в енергетиці». На першому кроці школяр-новачок освоює класичні методи титрування твердості та вимірювання pH. На другому й третьому — проводиться термічна обробка води в автоклавах високого тиску та розраховуються математичні індекси накипоутворення. А вже на рівні бакалавра чи магістра здобувач зіставляє ці дані з реальними технологічними режимами водогрійних котлів ТЕС та АЕС.»`,
+        speechEn: `“Let us look at a practical example — the ‘Water Treatment in Power Engineering’ module. In step one, a high-school novice masters classical hardness titration and pH measurement. In steps two and three, water undergoes thermal treatment in high-pressure autoclaves, followed by calculating mathematical scaling indices. Finally, at the bachelor’s or master’s level, the student correlates these data with real operating regimes of thermal and nuclear power plant boilers.”`,
+        anchorType: `case-stepper`
+      },
+      {
+        id: 9,
+        block: `digital`,
+        blockUa: `Блок III · ШІ та регламент`,
+        blockEn: `Block III · AI & Protocol`,
+        titleUa: `Цифрова трансформація та <strong>штучний інтелект</strong>`,
+        titleEn: `Digital Transformation and <strong>Artificial Intelligence</strong>`,
+        thesesUa: [
+          `Використання інфраструктури Google: <strong>NotebookLM</strong>, <strong>Gemini</strong>, <strong>Google Stitch</strong>, <strong>AI Studio</strong>, <strong>Antigravity</strong>.`,
+          `Автоматизована трансформація наукових патентів і статей викладача у доступні посібники.`,
+          `Адаптація складності матеріалу під рівень сприйняття школяра або студента.`
+        ],
+        thesesEn: [
+          `Leveraging Google’s AI infrastructure: <strong>NotebookLM</strong>, <strong>Gemini</strong>, <strong>Google Stitch</strong>, <strong>AI Studio</strong>, and <strong>Antigravity</strong>.`,
+          `Automated transformation of faculty patents and research articles into accessible study guides.`,
+          `Adapting content complexity to match either a high-school novice or an undergraduate learner.`
+        ],
+        speechUa: `«Головним інструментом швидкого масштабування проєкту є штучний інтелект та хмарна інфраструктура Google — зокрема NotebookLM та Gemini. Завдяки здатності ШІ аналізувати масиви наукової літератури за спеціальними сценаріями, викладач завантажує свій науковий доробок, а система допомагає сформувати посібник, адаптуючи складність матеріалу під рівень школяра МАН або бакалавра.»`,
+        speechEn: `“The primary engine for rapid scaling of the project is artificial intelligence and Google’s cloud infrastructure — in particular NotebookLM and Gemini. Because AI can analyze large bodies of scientific literature using tailored prompts, an instructor uploads their research portfolio and the system helps assemble a study manual, adapting its complexity for a JAS high-schooler or a bachelor’s student.”`,
+        anchorType: `ai-stack`
+      },
+      {
+        id: 10,
+        block: `digital`,
+        blockUa: `Блок III · ШІ та регламент`,
+        blockEn: `Block III · AI & Protocol`,
+        titleUa: `Регламент розробки контенту та <strong>подолання технічних лімітів</strong>`,
+        titleEn: `Content Development Protocol and <strong>Overcoming Technical Quotas</strong>`,
+        thesesUa: [
+          `4-етапний алгоритм: Завантаження джерел → Генерація контенту → Верифікація науковцем → Дотримання часового регламенту.`,
+          `Обов'язковий багаторівневий фактологічний контроль з боку викладача.`,
+          `Часовий регламент роботи при досягненні платформних лімітів під час генерації мультимедіа (пауза 2 години, перенесення на добу, дублюючі акаунти).`
+        ],
+        thesesEn: [
+          `4-stage workflow: Source ingestion → Content generation → Researcher verification → Schedule governance.`,
+          `Mandatory multi-level factual verification by the academic supervisor.`,
+          `Time-management protocol when hitting platform multimedia generation quotas (2-hour cooldowns, 24-hour rollover, backup accounts).`
+        ],
+        speechUa: `«Процес створення контенту підпорядковується суворому регламенту з чотирьох етапів. Після первинної генерації матеріалу в NotebookLM обов'язковим є фактологічний контроль та редагування викладачем. А для забезпечення безперервності роботи під час активного створення мультимедійного вмісту передбачено часовий регламент подолання платформних лімітів запитів — із технологічними паузами чи переключенням акаунтів.»`,
+        speechEn: `“Content creation follows a strict four-stage protocol. After initial material generation in NotebookLM, factual verification and editing by the instructor are mandatory. To maintain uninterrupted production during intensive multimedia generation, a scheduled protocol governs platform rate limits — using planned cooldown windows or backup accounts.”`,
+        anchorType: `protocol`
+      },
+      {
+        id: 11,
+        block: `scale`,
+        blockUa: `Блок IV · Дорожня карта й ґранти`,
+        blockEn: `Block IV · Roadmap & Grants`,
+        titleUa: `Дорожня карта <strong>етапів розгортання проєкту</strong>`,
+        titleEn: `Project Deployment <strong>Roadmap</strong>`,
+        thesesUa: [
+          `<strong>Етап 1 (Консолідація):</strong> Сформулювання ізольованих авторських міні-курсів з хімічних напрямків.`,
+          `<strong>Етап 2 (Цифровізація):</strong> Створення адаптованих посібників та кафедральної монографії.`,
+          `<strong>Етап 3 (Систематизація):</strong> Випуск інтегрованого підручника з наскрізною градацією знань.`
+        ],
+        thesesEn: [
+          `<strong>Phase 1 (Consolidation):</strong> Formulating standalone author mini-courses across chemical engineering tracks.`,
+          `<strong>Phase 2 (Digitalization):</strong> Producing level-adapted study guides and a departmental monograph.`,
+          `<strong>Phase 3 (Systematization):</strong> Publishing an integrated textbook with end-to-end knowledge gradation.`
+        ],
+        speechUa: `«Стратегічний шлях реалізації проєкту «СуперМАН» містить три послідовні етапи. На першому етапі ми консолідуємо науковий доробок кафедри у локальні міні-курси. На другому — створюємо адаптовані цифрові посібники та монографію. А на третьому — здійснюємо глибоку методичну систематизацію контенту для створення підручника нового покоління.»`,
+        speechEn: `“The strategic rollout of the ‘SuperMAN’ project comprises three sequential phases. In Phase 1, we consolidate departmental research into local mini-courses. In Phase 2, we produce adapted digital manuals and a monograph. In Phase 3, we perform deep methodological systematization of the content to publish a next-generation textbook.”`,
+        anchorType: `roadmap`
+      },
+      {
+        id: 12,
+        block: `scale`,
+        blockUa: `Блок IV · Дорожня карта й ґранти`,
+        blockEn: `Block IV · Roadmap & Grants`,
+        titleUa: `Методичні виклики: <strong>Створення підручника vs Монографія</strong>`,
+        titleEn: `Methodological Challenges: <strong>Creating a Textbook vs. a Monograph</strong>`,
+        thesesUa: [
+          `Монографія як механічна консолідація робіт кафедри.`,
+          `Підручник як складне методичне завдання сортування матеріалу.`,
+          `Послідовна градація матеріалу за складністю та хімічними дисциплінами.`,
+          `Логіка технологічного переходу: від лабораторної проби до промислового процесу.`
+        ],
+        thesesEn: [
+          `A monograph as a mechanical consolidation of the department’s published studies.`,
+          `A textbook as a complex methodological challenge of pedagogical structuring.`,
+          `Sequential gradation of material by complexity and chemistry sub-disciplines.`,
+          `Technological progression logic: from a laboratory sample to an industrial-scale process.`
+        ],
+        speechUa: `«Під час розгортання проєкту ми чітко розрізняємо підручник та монографію. Якщо монографія — це просте об'єднання праць науковців, то випуск підручника вимагає складного методичного рішення: сортування знань за хімічними дисциплінами, вибудовування логіки від простого до складного та забезпечення переходу від лабораторного дослідження до масштабованого промислового процесу.»`,
+        speechEn: `“During rollout, we draw a sharp distinction between a textbook and a monograph. While a monograph simply compiles existing faculty papers, authoring a textbook demands a sophisticated methodological architecture: organizing knowledge across chemistry disciplines, scaffolding from simple to complex concepts, and charting the transition from benchtop testing to industrial process scaling.”`,
+        anchorType: `book-vs-mono`
+      },
+      {
+        id: 13,
+        block: `scale`,
+        blockUa: `Блок IV · Дорожня карта й ґранти`,
+        blockEn: `Block IV · Roadmap & Grants`,
+        titleUa: `Застосування ШІ для <strong>ґрантового аналізу та міжнародного партнерства</strong>`,
+        titleEn: `Using AI for <strong>Grant Analysis and International Partnerships</strong>`,
+        thesesUa: [
+          `Автоматизований пошук європейських кафедр і лабораторій за тематикою міні-курсів.`,
+          `Генерація обґрунтувань релевантності співпраці для конкурсів <strong>Erasmus+</strong>.`,
+          `Внутрішньоукраїнська та міжнародна мережа партнерства (КПІ, МАН, НАН України, ЄС).`
+        ],
+        thesesEn: [
+          `Automated matching of European university departments and labs aligned with mini-course topics.`,
+          `Generating structured partnership relevance justifications for <strong>Erasmus+</strong> calls.`,
+          `National and international partner network (KPI, JAS, NAS of Ukraine, EU universities).`
+        ],
+        speechUa: `«Окрім підготовки навчальних матеріалів, інструменти ШІ оптимізують міжнародну діяльність. Алгоритми аналізують тематику створених міні-курсів, знаходять релевантні наукові групи у європейських політехніках та автоматично формують описові обґрунтування співпраці для ґрантових заявок у програмах Erasmus+. Це доповнюється партнерською мережею КПІ, МАН, НАН України та європейських ЗВО.»`,
+        speechEn: `“Beyond preparing teaching materials, AI tools streamline international collaboration. Algorithms analyze the topics of created mini-courses, identify matching research groups across European technical universities, and draft structured collaboration rationales for Erasmus+ grant proposals. This builds upon a partner network spanning KPI, JAS, the National Academy of Sciences of Ukraine, and European higher-education institutions.”`,
+        anchorType: `grants`
+      },
+      {
+        id: 14,
+        block: `scale`,
+        blockUa: `Блок IV · Дорожня карта й ґранти`,
+        blockEn: `Block IV · Roadmap & Grants`,
+        titleUa: `Підсумки та вигоди <strong>проєкту «СуперМАН»</strong>`,
+        titleEn: `Summary and Benefits of the <strong>“SuperMAN” Project</strong>`,
+        thesesUa: [
+          `Адаптивність під будь-який хімічний та технологічний профіль кафедри.`,
+          `Залучення школярів-новачків із можливістю наскрізного зростання до магістратури.`,
+          `Економія часу викладачів завдяки діджиталізації та залучення інструментів ШІ.`,
+          `Повноцінна інтеграція української технічної освіти у простір ЄС.`
+        ],
+        thesesEn: [
+          `Adaptability to any chemical or process-engineering department profile.`,
+          `Onboarding novice school students with continuous growth all the way to a master’s degree.`,
+          `Significant faculty time savings through digitalization and AI-assisted workflows.`,
+          `Full integration of Ukrainian technical education into the European research and academic area.`
+        ],
+        speechUa: `«Підсумовуючи, проєкт «СуперМАН» створює дієву та адаптивну освітню платформу. Вона дає змогу залучити школяра МАН як повного новачка й надати йому чітку діджиталізовану траєкторію зростання аж до рівня бакалавра та магістра. Це вивільняє час викладачів для стратегічного менторства, виховує свідомих науковців та інтегрує хіміко-технологічну освіту України у європейський науковий простір. Дякую за увагу!»`,
+        speechEn: `“In summary, the ‘SuperMAN’ project establishes an effective, adaptable educational platform. It enables recruiting a JAS school student as a complete novice and providing them with a clear, digitalized growth trajectory all the way to bachelor’s and master’s research. It frees faculty time for strategic mentorship, nurtures conscious young scientists, and integrates Ukraine’s chemical and technological education into the European scientific community. Thank you for your attention!”`,
+        anchorType: `summary`
+      }
+    ];
+
+    const CASE_STAGES = [
+      {
+        stage: 1,
+        levelUa: `Школяр МАН (Новачок)`,
+        levelEn: `JAS School Novice`,
+        titleUa: `Етап 1: Базова аналітика якості води`,
+        titleEn: `Stage 1: Baseline Water Quality Analytics`,
+        descUa: `Освоєння класичних методів титриметричного визначення загальної твердості, лужності та вимірювання pH на реальних пробах води.`,
+        descEn: `Mastering classical titrimetric methods for total hardness, alkalinity, and pH measurement on real water samples.`,
+        metric: `pH · Твердість (ммоль/дм³) · Лужність`
+      },
+      {
+        stage: 2,
+        levelUa: `Ліцеїст / Молодший курс`,
+        levelEn: `Lyceum / Junior BSc`,
+        titleUa: `Етап 2: Термічні випробування`,
+        titleEn: `Stage 2: Thermal Testing`,
+        descUa: `Постановка контрольованих термічних експериментів у лабораторних термостатах та автоклавах високого тиску для моделювання нагріву.`,
+        descEn: `Conducting controlled thermal experiments in laboratory thermostats and high-pressure autoclaves to simulate heating regimes.`,
+        metric: `T = 90–250 °C · P (автоклав / autoclave)`
+      },
+      {
+        stage: 3,
+        levelUa: `Студент-дослідник`,
+        levelEn: `Undergraduate Researcher`,
+        titleUa: `Етап 3: Математичні індекси стабільності`,
+        titleEn: `Stage 3: Mathematical Stability Indices`,
+        descUa: `Обробка експериментальних даних: розрахунок індексів стабільності води (індекс Ланжельє, Різнара) та прогнозування інтенсивності накипоутворення.`,
+        descEn: `Processing experimental datasets: computing water stability indices (Langelier, Ryznar) and forecasting scaling intensity.`,
+        metric: `LSI · RSI · Швидкість накипоутворення`
+      },
+      {
+        stage: 4,
+        levelUa: `Бакалавр / Магістр`,
+        levelEn: `Bachelor / Master`,
+        titleUa: `Етап 4: Інтерпретація для ТЕС та АЕС`,
+        titleEn: `Stage 4: TPP & NPP Boiler Interpretation`,
+        descUa: `Зіставлення лабораторних індексів із реальними водно-хімічними режимами водогрійних і парових котлів ТЕС та АЕС для оптимізації реагентної обробки.`,
+        descEn: `Correlating laboratory indices with real water-chemistry regimes of TPP and NPP boilers to optimize reagent dosing.`,
+        metric: `ТЕС / АЕС · Промисловий водно-хімічний режим`
+      }
+    ];
+
+    const METHODS_DATA = [
+      { category: `classical`, nameUa: `Титриметрія`, nameEn: `Titrimetry`, roleUa: `Твердість, лужність, вміст іонів`, roleEn: `Hardness, alkalinity, ion concentration` },
+      { category: `classical`, nameUa: `Гравіметрія`, nameEn: `Gravimetry`, roleUa: `Маса осаду, сухий залишок, зольність`, roleEn: `Precipitate mass, dry residue, ash content` },
+      { category: `instrumental`, nameUa: `РФА (Рентгенофазовий аналіз)`, nameEn: `XRD (X-Ray Diffraction)`, roleUa: `Кристалічна структура та фазовий склад`, roleEn: `Crystalline structure and phase composition` },
+      { category: `instrumental`, nameUa: `Електронна мікроскопія`, nameEn: `Electron Microscopy (SEM/TEM)`, roleUa: `Морфологія поверхні, розмір пор і частинок`, roleEn: `Surface morphology, pore and particle size` },
+      { category: `instrumental`, nameUa: `Хроматографія`, nameEn: `Chromatography`, roleUa: `Розділення й ідентифікація органічних компонентів`, roleEn: `Separation and ID of organic compounds` },
+      { category: `instrumental`, nameUa: `Спектрофотометрія`, nameEn: `Spectrophotometry`, roleUa: `Кінетика сорбції та концентрація барвників/іонів`, roleEn: `Sorption kinetics and ion/dye concentration` },
+      { category: `instrumental`, nameUa: `Імпедансна спектроскопія`, nameEn: `Impedance Spectroscopy (EIS)`, roleUa: `Електрохімічний опір та захист покриттів`, roleEn: `Electrochemical resistance and coating barrier` }
+    ];
+
+    const appState = {
+      lang: `dual`,
+      view: `stream`,
+      block: `all`,
+      activeSlide: 1,
+      rehearsed: [],
+      learnerMode: `superman`,
+      activeCaseStage: 1,
+      methodFilter: `all`
+    };
+
+    function wordCount(text) {
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function estimateSeconds(text) {
+      const words = wordCount(text);
+      return Math.max(15, Math.round((words / 130) * 60));
+    }
+
+    function buildAnchorHtml(slide) {
+      switch (slide.anchorType) {
+        case `pipeline`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Наскрізний трек проєкту «СуперМАН» у Active4th</span>
+                  <span data-block-lang="en">End-to-End “SuperMAN” Track within Active4th</span>
+                </h3>
+                <span class="mono-label">TRL / EDU TRACK</span>
+              </div>
+              <svg viewBox="0 0 820 110" width="100%" height="110" role="img" aria-label="Наскрізний трек від учня ліцею до магістра / End-to-end track from lyceum student to master">
+                <rect x="6" y="16" width="175" height="76" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="6" y="16" width="175" height="3" fill="var(--primary)"/>
+                <text x="20" y="42" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">01 · START</text>
+                <text x="20" y="64" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Ліцей / МАН · Lyceum</text>
+
+                <line x1="181" y1="54" x2="215" y2="54" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="215,49 225,54 215,59" fill="var(--primary)"/>
+
+                <rect x="225" y="16" width="175" height="76" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="225" y="16" width="175" height="3" fill="var(--data-2)"/>
+                <text x="239" y="42" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">02 · PLATFORM</text>
+                <text x="239" y="64" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Active4th Module</text>
+
+                <line x1="400" y1="54" x2="434" y2="54" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="434,49 444,54 434,59" fill="var(--primary)"/>
+
+                <rect x="444" y="16" width="175" height="76" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="444" y="16" width="175" height="3" fill="var(--data-3)"/>
+                <text x="458" y="42" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">03 · UNDERGRAD</text>
+                <text x="458" y="64" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Бакалавр · BSc</text>
+
+                <line x1="619" y1="54" x2="653" y2="54" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="653,49 663,54 653,59" fill="var(--primary)"/>
+
+                <rect x="663" y="16" width="150" height="76" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"/>
+                <text x="677" y="42" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-primary-container)">04 · RESEARCHER</text>
+                <text x="677" y="64" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-primary-container)">Магістр · MSc</text>
+              </svg>
+            </div>
+          `;
+        case `ecosystem`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Перехід від вузького модуля WTiM до універсальної платформи</span>
+                  <span data-block-lang="en">Transition from Narrow WTiM Module to Universal Platform</span>
+                </h3>
+                <span class="mono-label">ECOSYSTEM SHIFT</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step">
+                  <span class="mono-label">WTiM</span>
+                  <strong>
+                    <span data-block-lang="ua">Вузькоспеціалізоване водоочищення</span>
+                    <span data-block-lang="en">Narrow Water-Treatment Focus</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Обмежений профіль завдань, складний вхід для школярів без лабораторної підготовки.</span>
+                    <span data-block-lang="en">Limited task scope with a steep entry barrier for high-schoolers lacking lab training.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">SUPERMAN · ACTIVE4TH</span>
+                  <strong>
+                    <span data-block-lang="ua">Варіативна хімічна платформа</span>
+                    <span data-block-lang="en">Adaptable Chemistry Platform</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Адаптується під будь-яку кафедру (органіка, полімери, електрохімія, каталіз) зі стартом для новачків.</span>
+                    <span data-block-lang="en">Adapts to any department profile (organic, polymers, electrochemistry, catalysis) with novice-friendly onboarding.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `learner-toggle`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Інтерактивне порівняння траєкторії здобувача</span>
+                  <span data-block-lang="en">Interactive Learner Trajectory Switcher</span>
+                </h3>
+                <div class="btn-group">
+                  <button type="button" class="btn btn--tab ${appState.learnerMode === `routine` ? `is-active` : ``}" onclick="setLearnerMode('routine')">
+                    <span data-block-lang="ua">Роль «лаборанта»</span>
+                    <span data-block-lang="en">“Lab Tech” Role</span>
+                  </button>
+                  <button type="button" class="btn btn--tab ${appState.learnerMode === `superman` ? `is-active` : ``}" onclick="setLearnerMode('superman')">
+                    <span data-block-lang="ua">Модель «СуперМАН»</span>
+                    <span data-block-lang="en">“SuperMAN” Model</span>
+                  </button>
+                </div>
+              </div>
+              <div id="learner-mode-panel">
+                ${renderLearnerPanelHtml()}
+              </div>
+            </div>
+          `;
+        case `mentor-bars`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Розподіл часового ресурсу наукового керівника</span>
+                  <span data-block-lang="en">Supervisor Time Allocation Shift</span>
+                </h3>
+                <span class="mono-label">FACULTY CAPACITY</span>
+              </div>
+              <div class="bar-row">
+                <span class="mono-label" data-i18n-ua="ТРАДИЦІЙНИЙ ПІДХІД" data-i18n-en="TRADITIONAL MODEL">ТРАДИЦІЙНИЙ ПІДХІД</span>
+                <div class="stacked-bar" aria-label="Традиційний підхід: 70% рутинні інструкції, 30% менторство">
+                  <div class="seg-routine" style="width: 70%;">70% <span data-i18n-ua="Повтор базових інструкцій" data-i18n-en="Repetitive Basics">Повтор базових інструкцій</span></div>
+                  <div class="seg-mentor" style="width: 30%;">30% <span data-i18n-ua="Менторство" data-i18n-en="Mentoring">Менторство</span></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span class="mono-label" data-i18n-ua="МОДЕЛЬ «СУПЕРМАН»" data-i18n-en="SUPERMAN MODEL">МОДЕЛЬ «СУПЕРМАН»</span>
+                <div class="stacked-bar" aria-label="Модель СуперМАН: 15% діджитал-супровід, 85% стратегічне менторство">
+                  <div class="seg-digital" style="width: 15%;">15% <span data-i18n-ua="Цифр. база" data-i18n-en="Digital Base">Цифр. база</span></div>
+                  <div class="seg-mentor" style="width: 85%;">85% <span data-i18n-ua="Стратегічне менторство та гіпотези" data-i18n-en="Strategic Mentorship & Hypotheses">Стратегічне менторство та гіпотези</span></div>
+                </div>
+              </div>
+            </div>
+          `;
+        case `matrix-table`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Зведена порівняльна матриця моделей</span>
+                  <span data-block-lang="en">Model Comparison Matrix</span>
+                </h3>
+                <span class="mono-label">BENCHMARK</span>
+              </div>
+              <div class="carbon-table-wrap">
+                <table class="carbon-table">
+                  <thead>
+                    <tr>
+                      <th>Критерій / Criterion</th>
+                      <th>Традиційна модель МАН / Traditional JAS</th>
+                      <th>Модель «СуперМАН» / “SuperMAN” Model</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Залученість здобувача</strong> / Engagement</td>
+                      <td>Механічне виконання маніпуляцій («лаборант») / Mechanical execution</td>
+                      <td>Свідомий дослідник із перших кроків / Conscious researcher from day one</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Розуміння контексту</strong> / Context</td>
+                      <td>Фрагментарне, відірване від галузі / Fragmented</td>
+                      <td>Цілісна картина від проби до промисловості / Holistic lab-to-industry view</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Подача теорії</strong> / Theory Delivery</td>
+                      <td>Суха теорія до практики або без зв'язку / Disconnected upfront theory</td>
+                      <td>Адаптивна траєкторія «від практики до теорії» / Practice-to-theory trajectory</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ресурси кафедри</strong> / Faculty Time</td>
+                      <td>Багаторазове повторення базових інструктажів / Repetitive instruction</td>
+                      <td>Одноразова діджиталізація + стратегічне менторство / Digitalized base + mentoring</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        case `three-tier`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">3-рівневий алгоритм формування джерельної бази міні-курсу</span>
+                  <span data-block-lang="en">3-Tier Mini-Course Source Curation Algorithm</span>
+                </h3>
+                <span class="mono-label">SOURCE PIPELINE</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">TIER 01 · APPLIED</span>
+                  <strong>
+                    <span data-block-lang="ua">Власні публікації та патенти автора</span>
+                    <span data-block-lang="en">Author’s Publications &amp; Patents</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Оригінальні розробки кафедри як ядро лабораторного експерименту.</span>
+                    <span data-block-lang="en">Original departmental inventions serving as the core of the lab experiment.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data2">
+                  <span class="mono-label">TIER 02 · THEORY</span>
+                  <strong>
+                    <span data-block-lang="ua">Фундаментальні наукові праці</span>
+                    <span data-block-lang="en">Foundational Textbooks &amp; Works</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Підручники та довідники для пояснення фізико-хімічної суті процесів.</span>
+                    <span data-block-lang="en">Core literature explaining the physicochemical mechanisms behind the process.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data3">
+                  <span class="mono-label">TIER 03 · GLOBAL</span>
+                  <strong>
+                    <span data-block-lang="ua">Зовнішні дослідження з цитуванням</span>
+                    <span data-block-lang="en">External Citing Literature</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Міжнародні статті, що посилаються на кафедру — демонстрація глобальної значущості.</span>
+                    <span data-block-lang="en">International papers citing the department, illustrating global scientific context.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `methods-explorer`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Інтерактивний реєстр методів аналізу</span>
+                  <span data-block-lang="en">Interactive Analytical Methods Registry</span>
+                </h3>
+                <div class="btn-group">
+                  <button type="button" class="btn btn--tab ${appState.methodFilter === `all` ? `is-active` : ``}" onclick="setMethodFilter('all')">
+                    <span data-i18n-ua="Усі (7)" data-i18n-en="All (7)">Усі (7)</span>
+                  </button>
+                  <button type="button" class="btn btn--tab ${appState.methodFilter === `classical` ? `is-active` : ``}" onclick="setMethodFilter('classical')">
+                    <span data-i18n-ua="Класичні (2)" data-i18n-en="Classical (2)">Класичні (2)</span>
+                  </button>
+                  <button type="button" class="btn btn--tab ${appState.methodFilter === `instrumental` ? `is-active` : ``}" onclick="setMethodFilter('instrumental')">
+                    <span data-i18n-ua="Інструментальні (5)" data-i18n-en="Instrumental (5)">Інструментальні (5)</span>
+                  </button>
+                </div>
+              </div>
+              <div class="method-grid" id="methods-grid">
+                ${renderMethodsGridHtml()}
+              </div>
+            </div>
+          `;
+        case `case-stepper`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Крок за кроком: Модуль «Водопідготовка в енергетиці»</span>
+                  <span data-block-lang="en">Step-by-Step: “Water Treatment in Power Engineering”</span>
+                </h3>
+                <div class="btn-group">
+                  ${CASE_STAGES.map(st => `
+                    <button type="button" class="btn btn--tab ${appState.activeCaseStage === st.stage ? `is-active` : ``}" onclick="setCaseStage(${st.stage})">
+                      0${st.stage}
+                    </button>
+                  `).join(``)}
+                </div>
+              </div>
+              <div id="case-stage-detail">
+                ${renderCaseStageHtml()}
+              </div>
+            </div>
+          `;
+        case `ai-stack`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Хмарна ШІ-інфраструктура проєкту (Google Ecosystem)</span>
+                  <span data-block-lang="en">Project Cloud AI Infrastructure (Google Ecosystem)</span>
+                </h3>
+                <span class="mono-label">AI WORKFLOW</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">SOURCE GROUNDING</span>
+                  <strong>NotebookLM</strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Агрегація патентів і праць, створення структурованих навчальних гайдів.</span>
+                    <span data-block-lang="en">Aggregating faculty patents and papers into grounded, structured study guides.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data2">
+                  <span class="mono-label">LEVEL ADAPTATION</span>
+                  <strong>Gemini &amp; AI Studio</strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Трансформація складного наукового тексту під рівень школяра чи бакалавра.</span>
+                    <span data-block-lang="en">Adapting dense scientific manuscripts to match high-school or undergraduate comprehension.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data3">
+                  <span class="mono-label">INTERACTIVE MODULES</span>
+                  <strong>Google Stitch &amp; Antigravity</strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Швидке прототипування інтерактивних цифрових посібників та веб-модулів.</span>
+                    <span data-block-lang="en">Rapid prototyping of interactive digital handbooks and web-based lab modules.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `protocol`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">4-етапний регламент і протокол подолання лімітів</span>
+                  <span data-block-lang="en">4-Stage Protocol &amp; Rate-Limit Continuity</span>
+                </h3>
+                <span class="mono-label">SOP · QUALITY GATE</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step">
+                  <span class="mono-label">STEP 01</span>
+                  <strong>
+                    <span data-block-lang="ua">Завантаження джерел</span>
+                    <span data-block-lang="en">Source Ingestion</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Патенти, статті та підручники за 3-рівневим алгоритмом.</span>
+                    <span data-block-lang="en">Patents, articles, and textbooks curated via the 3-tier algorithm.</span>
+                  </span>
+                </div>
+                <div class="flow-step">
+                  <span class="mono-label">STEP 02</span>
+                  <strong>
+                    <span data-block-lang="ua">Генерація контенту</span>
+                    <span data-block-lang="en">Content Generation</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Формування чернеток посібників і мультимедіа в ШІ.</span>
+                    <span data-block-lang="en">Drafting study manuals and multimedia assets via AI workflows.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">STEP 03 · MANDATORY</span>
+                  <strong>
+                    <span data-block-lang="ua">Верифікація науковцем</span>
+                    <span data-block-lang="en">Researcher Verification</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Багаторівневий фактологічний контроль та наукове редагування викладачем.</span>
+                    <span data-block-lang="en">Multi-level factual checking and rigorous scientific editing by faculty.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data2">
+                  <span class="mono-label">STEP 04 · QUOTA SOP</span>
+                  <strong>
+                    <span data-block-lang="ua">Часовий регламент</span>
+                    <span data-block-lang="en">Schedule Governance</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Пауза 2 год · перенесення на добу · дублюючі акаунти при лімітах мультимедіа.</span>
+                    <span data-block-lang="en">2h cooldowns · 24h rollover · backup accounts for multimedia quota continuity.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `roadmap`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Триетапна дорожня карта розгортання</span>
+                  <span data-block-lang="en">Three-Phase Deployment Roadmap</span>
+                </h3>
+                <span class="mono-label">PHASE 1 → 3</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">PHASE 01 · CONSOLIDATION</span>
+                  <strong>
+                    <span data-block-lang="ua">Локальні міні-курси</span>
+                    <span data-block-lang="en">Local Mini-Courses</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Опис ізольованих наукових напрямків кафедри у форматі авторських модулів.</span>
+                    <span data-block-lang="en">Packaging isolated departmental research lines into standalone author modules.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data2">
+                  <span class="mono-label">PHASE 02 · DIGITALIZATION</span>
+                  <strong>
+                    <span data-block-lang="ua">Посібники та монографія</span>
+                    <span data-block-lang="en">Manuals &amp; Monograph</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Адаптовані цифрові матеріали для новачків і консолідована кафедральна монографія.</span>
+                    <span data-block-lang="en">Novice-adapted digital handbooks alongside a consolidated departmental monograph.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data3">
+                  <span class="mono-label">PHASE 03 · SYSTEMATIZATION</span>
+                  <strong>
+                    <span data-block-lang="ua">Інтегрований підручник</span>
+                    <span data-block-lang="en">Integrated Textbook</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Підручник нового покоління з наскрізною градацією знань від школи до магістратури.</span>
+                    <span data-block-lang="en">A next-generation textbook with continuous complexity progression from school to MSc.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `book-vs-mono`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Порівняння видавничих форматів</span>
+                  <span data-block-lang="en">Monograph vs. Textbook Architecture</span>
+                </h3>
+                <span class="mono-label">PEDAGOGICAL DESIGN</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step">
+                  <span class="mono-label">MONOGRAPH</span>
+                  <strong>
+                    <span data-block-lang="ua">Механічна консолідація праць</span>
+                    <span data-block-lang="en">Mechanical Consolidation</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Зведення досліджень наукових груп кафедри під однією обкладинкою без наскрізної дидактичної перебудови.</span>
+                    <span data-block-lang="en">Compiling departmental research papers into one volume without didactic restructuring.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">TEXTBOOK</span>
+                  <strong>
+                    <span data-block-lang="ua">Складна методична система</span>
+                    <span data-block-lang="en">Methodological System</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Сортування за хімічними дисциплінами, градація складності та логіка: <em>лабораторна проба → промисловий процес</em>.</span>
+                    <span data-block-lang="en">Sorted by chemistry disciplines, difficulty tiers, and the logic: <em>lab sample → industrial process</em>.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `grants`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Партнерська екосистема та конвеєр Erasmus+</span>
+                  <span data-block-lang="en">Partner Ecosystem &amp; Erasmus+ Pipeline</span>
+                </h3>
+                <span class="mono-label">EU INTEGRATION</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step">
+                  <span class="mono-label">UKRAINIAN CORE</span>
+                  <strong>
+                    <span data-block-lang="ua">КПІ · МАН · НАН України</span>
+                    <span data-block-lang="en">KPI · JAS · NAS of Ukraine</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Поєднання університетської науки, шкільної академії та академічних інститутів.</span>
+                    <span data-block-lang="en">Uniting university engineering, the Junior Academy, and national research institutes.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data2">
+                  <span class="mono-label">AI MATCHING</span>
+                  <strong>
+                    <span data-block-lang="ua">Пошук лабораторій ЄС</span>
+                    <span data-block-lang="en">EU Lab Matching</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Зіставлення тематики міні-курсів із профілями європейських політехнічних кафедр.</span>
+                    <span data-block-lang="en">Aligning mini-course topics with European polytechnic departments and labs.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">GRANTS</span>
+                  <strong>
+                    <span data-block-lang="ua">Програми Erasmus+</span>
+                    <span data-block-lang="en">Erasmus+ Proposals</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Автоматизоване формування обґрунтувань релевантності міжнародної співпраці.</span>
+                    <span data-block-lang="en">AI-assisted drafting of cooperation relevance justifications for EU calls.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        case `summary`:
+          return `
+            <div class="anchor-box">
+              <div class="anchor-head">
+                <h3 class="anchor-title">
+                  <span data-block-lang="ua">Ключові вигоди впровадження «СуперМАН»</span>
+                  <span data-block-lang="en">Core Strategic Outcomes of “SuperMAN”</span>
+                </h3>
+                <span class="tag-pill tag-pill--positive" data-i18n-ua="ГОТОВО ДО ВПРОВАДЖЕННЯ" data-i18n-en="READY FOR DEPLOYMENT">ГОТОВО ДО ВПРОВАДЖЕННЯ</span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">01 · ADAPTABILITY</span>
+                  <strong>
+                    <span data-block-lang="ua">Будь-який хімічний профіль</span>
+                    <span data-block-lang="en">Any Chemistry Profile</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Легка адаптація під спеціалізації кафедри.</span>
+                    <span data-block-lang="en">Seamless adaptation across departmental tracks.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data2">
+                  <span class="mono-label">02 · CONTINUITY</span>
+                  <strong>
+                    <span data-block-lang="ua">Від новачка до магістра</span>
+                    <span data-block-lang="en">Novice to Master’s</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Свідоме зростання без бар'єру входження.</span>
+                    <span data-block-lang="en">Barrier-free progression into research.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--data3">
+                  <span class="mono-label">03 · EFFICIENCY</span>
+                  <strong>
+                    <span data-block-lang="ua">Економія часу викладача</span>
+                    <span data-block-lang="en">Faculty Time Savings</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Діджиталізація + інструменти ШІ.</span>
+                    <span data-block-lang="en">Digitalization + AI-assisted workflows.</span>
+                  </span>
+                </div>
+                <div class="flow-step flow-step--focal">
+                  <span class="mono-label">04 · INTEGRATION</span>
+                  <strong>
+                    <span data-block-lang="ua">Простір освіти ЄС</span>
+                    <span data-block-lang="en">EU Education Area</span>
+                  </strong>
+                  <span class="kpi-caption">
+                    <span data-block-lang="ua">Спільні стандарти й проєкти Erasmus+.</span>
+                    <span data-block-lang="en">Shared standards &amp; Erasmus+ consortia.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        default:
+          return ``;
+      }
+    }
+
+    function renderLearnerPanelHtml() {
+      if (appState.learnerMode === `routine`) {
+        return `
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span class="mono-label">STEP 01</span>
+              <strong>
+                <span data-block-lang="ua">Механічне зважування / титрування</span>
+                <span data-block-lang="en">Mechanical Weighing / Titration</span>
+              </strong>
+              <span class="kpi-caption">
+                <span data-block-lang="ua">Виконання чужої інструкції без розуміння мети досліду.</span>
+                <span data-block-lang="en">Following rote steps without understanding experimental purpose.</span>
+              </span>
+            </div>
+            <div class="flow-step">
+              <span class="mono-label">STEP 02</span>
+              <strong>
+                <span data-block-lang="ua">Фіксація цифр у журналі</span>
+                <span data-block-lang="en">Logging Raw Numbers</span>
+              </strong>
+              <span class="kpi-caption">
+                <span data-block-lang="ua">Відсутність зв'язку з фізико-хімічними законами та промисловістю.</span>
+                <span data-block-lang="en">No link to physicochemical principles or industrial relevance.</span>
+              </span>
+            </div>
+            <div class="flow-step">
+              <span class="mono-label">OUTCOME</span>
+              <strong>
+                <span data-block-lang="ua">Низька мотивація та суб'єктність</span>
+                <span data-block-lang="en">Low Motivation &amp; Agency</span>
+              </strong>
+              <span class="kpi-caption">
+                <span data-block-lang="ua">Учень залишається пасивним виконавцем («лаборантом»).</span>
+                <span data-block-lang="en">Student remains a passive operator (“lab technician”).</span>
+              </span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="flow-grid">
+          <div class="flow-step flow-step--focal">
+            <span class="mono-label">STEP 01 · PRACTICE</span>
+            <strong>
+              <span data-block-lang="ua">Доступний перший експеримент</span>
+              <span data-block-lang="en">Accessible First Experiment</span>
+            </strong>
+            <span class="kpi-caption">
+              <span data-block-lang="ua">Чіткий старт для новачка з видимим хімічним явищем.</span>
+              <span data-block-lang="en">Clear novice entry point anchored in an observable chemical phenomenon.</span>
+            </span>
+          </div>
+          <div class="flow-step flow-step--data2">
+            <span class="mono-label">STEP 02 · THEORY</span>
+            <strong>
+              <span data-block-lang="ua">Усвідомлення фізико-хімічної суті</span>
+              <span data-block-lang="en">Physicochemical Understanding</span>
+            </strong>
+            <span class="kpi-caption">
+              <span data-block-lang="ua">Адаптивне пояснення механізмів реакцій саме під рівень здобувача.</span>
+              <span data-block-lang="en">Adaptive explanation of reaction mechanisms tailored to the learner’s level.</span>
+            </span>
+          </div>
+          <div class="flow-step flow-step--data3">
+            <span class="mono-label">OUTCOME · AGENCY</span>
+            <strong>
+              <span data-block-lang="ua">Промислове застосування</span>
+              <span data-block-lang="en">Industrial Context</span>
+            </strong>
+            <span class="kpi-caption">
+              <span data-block-lang="ua">Розуміння ролі експерименту у реальних технологіях — свідомий дослідник.</span>
+              <span data-block-lang="en">Connecting lab work to real technologies — forming a conscious scientist.</span>
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMethodsGridHtml() {
+      return METHODS_DATA.map(m => {
+        const hidden = appState.methodFilter !== `all` && appState.methodFilter !== m.category;
+        return `
+          <div class="method-card ${m.category === `instrumental` ? `method-card--inst` : ``} ${hidden ? `is-filtered-out` : ``}">
+            <span class="mono-label">${m.category === `classical` ? `КЛАСИЧНИЙ / CLASSICAL` : `ІНСТРУМЕНТАЛЬНИЙ / INSTRUMENTAL`}</span>
+            <div style="font-weight:600; margin: var(--space-xs) 0;">
+              <span data-block-lang="ua">${m.nameUa}</span>
+              <span data-block-lang="en">${m.nameEn}</span>
+            </div>
+            <div class="kpi-caption">
+              <span data-block-lang="ua">${m.roleUa}</span>
+              <span data-block-lang="en">${m.roleEn}</span>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderCaseStageHtml() {
+      const st = CASE_STAGES.find(item => item.stage === appState.activeCaseStage) || CASE_STAGES[0];
+      return `
+        <div class="flow-step flow-step--focal">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-sm); align-items:center;">
+            <span class="tag-pill">${st.levelUa} / ${st.levelEn}</span>
+            <span class="mono-label">${st.metric}</span>
+          </div>
+          <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-size: 1.0625rem;">
+            <span data-block-lang="ua">${st.titleUa}</span>
+            <span data-block-lang="en">${st.titleEn}</span>
+          </h4>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            <span data-block-lang="ua">${st.descUa}</span>
+            <span data-block-lang="en">${st.descEn}</span>
+          </p>
+        </div>
+      `;
+    }
+
+    function renderAllSlides() {
+      const stream = document.getElementById(`slides-stream`);
+      const rail = document.getElementById(`rail-nav-list`);
+      const jumpSelect = document.getElementById(`quick-jump-select`);
+      if (!stream || !rail || !jumpSelect) return;
+
+      const isDual = appState.lang === `dual`;
+      let totalWords = 0;
+
+      stream.innerHTML = SLIDES_DATA.map(slide => {
+        const uaSec = estimateSeconds(slide.speechUa);
+        const enSec = estimateSeconds(slide.speechEn);
+        totalWords += wordCount(slide.speechUa);
+        const isChecked = appState.rehearsed.includes(slide.id);
+
+        return `
+          <article class="slide-card" id="slide-${slide.id}" data-slide-id="${slide.id}" data-block="${slide.block}">
+            <div class="slide-header">
+              <div>
+                <div class="slide-meta-left">
+                  <span class="slide-index-badge">SLIDE ${String(slide.id).padStart(2, `0`)} / 14</span>
+                  <span class="tag-pill tag-pill--neutral">
+                    <span data-block-lang="ua">${slide.blockUa}</span>
+                    <span data-block-lang="en">${slide.blockEn}</span>
+                  </span>
+                </div>
+                <div class="slide-titles">
+                  <h2 class="slide-title-ua" data-block-lang="ua">${slide.titleUa}</h2>
+                  <h2 class="slide-title-en ${isDual ? `slide-title-en--sub` : ``}" data-block-lang="en">${slide.titleEn}</h2>
+                </div>
+              </div>
+
+              <div class="slide-actions">
+                <label class="rehearse-label">
+                  <input type="checkbox" ${isChecked ? `checked` : ``} onchange="toggleRehearsed(${slide.id}, this.checked)">
+                  <span data-i18n-ua="Опрацьовано" data-i18n-en="Reviewed">Опрацьовано</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Theses (UA & EN) -->
+            <div class="lang-columns ${isDual ? `lang-columns--dual` : ``}">
+              <div class="content-layer content-layer--ua" data-block-lang="ua">
+                <div class="layer-kicker">
+                  <span class="mono-label">ОСНОВНИЙ ЗМІСТ СЛАЙДУ (ТЕЗИ · UA)</span>
+                </div>
+                <ul class="thesis-list">
+                  ${slide.thesesUa.map(item => `<li>${item}</li>`).join(``)}
+                </ul>
+              </div>
+
+              <div class="content-layer content-layer--en" data-block-lang="en">
+                <div class="layer-kicker">
+                  <span class="mono-label">KEY SLIDE CONTENT (THESES · EN)</span>
+                </div>
+                <ul class="thesis-list">
+                  ${slide.thesesEn.map(item => `<li>${item}</li>`).join(``)}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Domain-Specific Visual / Interactive Anchor -->
+            ${buildAnchorHtml(slide)}
+
+            <!-- Speaker Script (UA & EN) -->
+            <section class="speaker-section" aria-label="Текст доповіді спікера до слайду ${slide.id}">
+              <div class="speaker-header">
+                <div class="speaker-heading-wrap">
+                  <i data-lucide="mic" width="16" height="16"></i>
+                  <span class="mono-label" style="color: var(--on-surface);">
+                    <span data-block-lang="ua">ТЕКСТ ДОПОВІДІ СПІКЕРА · СЛАЙД ${slide.id}</span>
+                    <span data-block-lang="en">SPEAKER SCRIPT · SLIDE ${slide.id}</span>
+                  </span>
+                </div>
+                <div class="btn-group">
+                  <span class="inline-status" id="copy-status-${slide.id}"></span>
+                  <button type="button" class="btn" onclick="copySpeakerScript(${slide.id})">
+                    <i data-lucide="copy" width="14" height="14"></i>
+                    <span data-i18n-ua="Копіювати текст" data-i18n-en="Copy Script">Копіювати текст</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lang-columns ${isDual ? `lang-columns--dual` : ``}">
+                <div class="speaker-card" data-block-lang="ua">
+                  <p class="speaker-quote">${slide.speechUa}</p>
+                  <div class="speaker-meta">
+                    <span class="mono-label">UA · ~${uaSec} СЕК · ${wordCount(slide.speechUa)} СЛІВ</span>
+                  </div>
+                </div>
+                <div class="speaker-card speaker-card--en" data-block-lang="en">
+                  <p class="speaker-quote">${slide.speechEn}</p>
+                  <div class="speaker-meta">
+                    <span class="mono-label">EN · ~${enSec} SEC · ${wordCount(slide.speechEn)} WORDS</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </article>
+        `;
+      }).join(``);
+
+      const totalMin = Math.round((totalWords / 130));
+      const kpiDur = document.getElementById(`total-duration-kpi`);
+      if (kpiDur) {
+        kpiDur.textContent = appState.lang === `en` ? `~${totalMin} min` : `~${totalMin} хв`;
+      }
+
+      rail.innerHTML = SLIDES_DATA.map(slide => {
+        const plainUa = slide.titleUa.replace(/<[^>]+>/g, ``);
+        const plainEn = slide.titleEn.replace(/<[^>]+>/g, ``);
+        const isChecked = appState.rehearsed.includes(slide.id);
+        return `
+          <li class="rail-nav-item">
+            <button type="button" class="rail-nav-btn ${appState.activeSlide === slide.id ? `is-active` : ``}" data-rail-id="${slide.id}" onclick="jumpToSlide(${slide.id})">
+              <span class="rail-num">${String(slide.id).padStart(2, `0`)}</span>
+              <span class="rail-title">
+                <span data-block-lang="ua">${plainUa}</span>
+                <span data-block-lang="en">${plainEn}</span>
+              </span>
+              <span class="rail-check">${isChecked ? `<i data-lucide="check" width="14" height="14"></i>` : ``}</span>
+            </button>
+          </li>
+        `;
+      }).join(``);
+
+      jumpSelect.innerHTML = SLIDES_DATA.map(slide => {
+        const plainUa = slide.titleUa.replace(/<[^>]+>/g, ``);
+        const plainEn = slide.titleEn.replace(/<[^>]+>/g, ``);
+        const label = appState.lang === `en` ? `${String(slide.id).padStart(2, `0`)}. ${plainEn}` : `${String(slide.id).padStart(2, `0`)}. ${plainUa}`;
+        return `<option value="${slide.id}" ${appState.activeSlide === slide.id ? `selected` : ``}>${label}</option>`;
+      }).join(``);
+
+      applyVisibilityFilters();
+      updateStaticTranslations();
+      updateProgressUI();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      setupSlideObserver();
+    }
+
+    function updateStaticTranslations() {
+      const uiLang = appState.lang === `en` ? `en` : `ua`;
+      document.querySelectorAll(`[data-i18n-ua]`).forEach(el => {
+        const txt = uiLang === `en` ? el.getAttribute(`data-i18n-en`) : el.getAttribute(`data-i18n-ua`);
+        if (txt) el.textContent = txt;
+      });
+    }
+
+    function applyVisibilityFilters() {
+      const cards = document.querySelectorAll(`.slide-card`);
+      const visibleIds = [];
+      cards.forEach(card => {
+        const id = Number(card.getAttribute(`data-slide-id`));
+        const block = card.getAttribute(`data-block`);
+        const matchesBlock = appState.block === `all` || appState.block === block;
+        const matchesDeck = appState.view === `stream` || id === appState.activeSlide;
+        if (matchesBlock && matchesDeck) {
+          card.classList.remove(`is-hidden`);
+          visibleIds.push(id);
+        } else {
+          card.classList.add(`is-hidden`);
+        }
+      });
+
+      if (appState.view === `deck` && visibleIds.length === 0) {
+        const firstMatching = SLIDES_DATA.find(s => appState.block === `all` || s.block === appState.block);
+        if (firstMatching) {
+          appState.activeSlide = firstMatching.id;
+          const target = document.getElementById(`slide-${firstMatching.id}`);
+          if (target) target.classList.remove(`is-hidden`);
+        }
+      }
+
+      updateStepperUI();
+    }
+
+    function updateStepperUI() {
+      const statusEl = document.getElementById(`stepper-status-text`);
+      const badgeEl = document.getElementById(`active-slide-badge`);
+      const jumpSelect = document.getElementById(`quick-jump-select`);
+      const prevBtn = document.getElementById(`prev-slide-btn`);
+      const nextBtn = document.getElementById(`next-slide-btn`);
+
+      if (statusEl) {
+        statusEl.textContent = appState.lang === `en`
+          ? `Slide ${String(appState.activeSlide).padStart(2, `0`)} of 14 · Use ← / → keys`
+          : `Слайд ${String(appState.activeSlide).padStart(2, `0`)} з 14 · Клавіші ← / → для переходу`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = `${String(appState.activeSlide).padStart(2, `0`)}/14`;
+      }
+      if (jumpSelect) {
+        jumpSelect.value = String(appState.activeSlide);
+      }
+      if (prevBtn) prevBtn.disabled = appState.activeSlide <= 1;
+      if (nextBtn) nextBtn.disabled = appState.activeSlide >= 14;
+
+      document.querySelectorAll(`.rail-nav-btn`).forEach(btn => {
+        const id = Number(btn.getAttribute(`data-rail-id`));
+        if (id === appState.activeSlide) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function updateProgressUI() {
+      const count = appState.rehearsed.length;
+      const counterEl = document.getElementById(`rehearsal-counter`);
+      const barEl = document.getElementById(`rehearsal-progress-bar`);
+      if (counterEl) counterEl.textContent = `${count} / 14`;
+      if (barEl) barEl.style.width = `${Math.round((count / 14) * 100)}%`;
+    }
+
+    function setLangMode(mode) {
+      appState.lang = mode;
+      document.documentElement.lang = mode === `en` ? `en` : `uk`;
+      document.body.setAttribute(`data-lang`, mode);
+      [`dual`, `ua`, `en`].forEach(key => {
+        const btn = document.getElementById(`lang-btn-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === mode);
+      });
+      renderAllSlides();
+      saveState();
+    }
+
+    function setViewMode(mode) {
+      appState.view = mode;
+      document.body.setAttribute(`data-view`, mode);
+      [`stream`, `deck`].forEach(key => {
+        const btn = document.getElementById(`view-btn-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === mode);
+      });
+      applyVisibilityFilters();
+      saveState();
+    }
+
+    function setBlockFilter(blockVal) {
+      appState.block = blockVal;
+      if (blockVal !== `all`) {
+        const firstInBlock = SLIDES_DATA.find(s => s.block === blockVal);
+        if (firstInBlock) appState.activeSlide = firstInBlock.id;
+      }
+      applyVisibilityFilters();
+      saveState();
+    }
+
+    function jumpToSlide(id) {
+      if (id < 1 || id > 14) return;
+      appState.activeSlide = id;
+      const targetSlide = SLIDES_DATA.find(s => s.id === id);
+      if (targetSlide && appState.block !== `all` && appState.block !== targetSlide.block) {
+        appState.block = `all`;
+        const sel = document.getElementById(`block-filter-select`);
+        if (sel) sel.value = `all`;
+      }
+      applyVisibilityFilters();
+      const el = document.getElementById(`slide-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      saveState();
+    }
+
+    function stepSlide(delta) {
+      const next = Math.min(14, Math.max(1, appState.activeSlide + delta));
+      jumpToSlide(next);
+    }
+
+    function toggleRehearsed(id, checked) {
+      if (checked && !appState.rehearsed.includes(id)) {
+        appState.rehearsed.push(id);
+      } else if (!checked) {
+        appState.rehearsed = appState.rehearsed.filter(item => item !== id);
+      }
+      renderAllSlides();
+      saveState();
+    }
+
+    function setLearnerMode(mode) {
+      appState.learnerMode = mode;
+      renderAllSlides();
+    }
+
+    function setCaseStage(stageNum) {
+      appState.activeCaseStage = stageNum;
+      const detail = document.getElementById(`case-stage-detail`);
+      if (detail) {
+        detail.innerHTML = renderCaseStageHtml();
+      }
+      const card = document.getElementById(`slide-8`);
+      if (card) {
+        card.querySelectorAll(`.anchor-head .btn--tab`).forEach((btn, idx) => {
+          btn.classList.toggle(`is-active`, idx + 1 === stageNum);
+        });
+      }
+    }
+
+    function setMethodFilter(cat) {
+      appState.methodFilter = cat;
+      const grid = document.getElementById(`methods-grid`);
+      if (grid) {
+        grid.innerHTML = renderMethodsGridHtml();
+      }
+      const card = document.getElementById(`slide-7`);
+      if (card) {
+        const keys = [`all`, `classical`, `instrumental`];
+        card.querySelectorAll(`.anchor-head .btn--tab`).forEach((btn, idx) => {
+          btn.classList.toggle(`is-active`, keys[idx] === cat);
+        });
+      }
+    }
+
+    function copySpeakerScript(slideId) {
+      const slide = SLIDES_DATA.find(s => s.id === slideId);
+      const statusEl = document.getElementById(`copy-status-${slideId}`);
+      if (!slide) return;
+
+      let textToCopy = ``;
+      if (appState.lang === `ua`) {
+        textToCopy = `${slide.titleUa.replace(/<[^>]+>/g, ``)}\n\n${slide.speechUa}`;
+      } else if (appState.lang === `en`) {
+        textToCopy = `${slide.titleEn.replace(/<[^>]+>/g, ``)}\n\n${slide.speechEn}`;
+      } else {
+        textToCopy = `SLIDE ${slide.id}\n[UA] ${slide.titleUa.replace(/<[^>]+>/g, ``)}\n${slide.speechUa}\n\n[EN] ${slide.titleEn.replace(/<[^>]+>/g, ``)}\n${slide.speechEn}`;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          if (statusEl) {
+            statusEl.textContent = appState.lang === `en` ? `Copied` : `Скопійовано`;
+            setTimeout(() => { statusEl.textContent = ``; }, 2200);
+          }
+        }).catch(() => {
+          if (statusEl) statusEl.textContent = appState.lang === `en` ? `Clipboard unavailable` : `Буфер недоступний`;
+        });
+      }
+    }
+
+    function exportFullScript() {
+      const lines = SLIDES_DATA.map(s => {
+        const tUa = s.titleUa.replace(/<[^>]+>/g, ``);
+        const tEn = s.titleEn.replace(/<[^>]+>/g, ``);
+        return `=== SLIDE ${String(s.id).padStart(2, `0`)}: ${tUa} / ${tEn} ===\n[UA]\n${s.speechUa}\n\n[EN]\n${s.speechEn}\n`;
+      }).join(`\n----------------------------------------\n\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `SuperMAN_Active4th_Speaker_Script_UA_EN.txt`
+        });
+      } else {
+        const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `SuperMAN_Active4th_Speaker_Script_UA_EN.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    let slideObserver = null;
+    function setupSlideObserver() {
+      if (slideObserver) {
+        slideObserver.disconnect();
+      }
+      if (!(`IntersectionObserver` in window) || appState.view !== `stream`) return;
+      slideObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = Number(entry.target.getAttribute(`data-slide-id`));
+            if (id && id !== appState.activeSlide) {
+              appState.activeSlide = id;
+              updateStepperUI();
+            }
+          }
+        });
+      }, { rootMargin: `-20% 0px -65% 0px`, threshold: 0.05 });
+
+      document.querySelectorAll(`.slide-card:not(.is-hidden)`).forEach(card => {
+        slideObserver.observe(card);
+      });
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            lang: appState.lang,
+            view: appState.view,
+            block: appState.block,
+            activeSlide: appState.activeSlide,
+            rehearsed: appState.rehearsed
+          });
+        } catch (err) {
+          /* Silent fallback when host state store is unavailable */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.lang) appState.lang = saved.lang;
+            if (saved.view) appState.view = saved.view;
+            if (saved.block) appState.block = saved.block;
+            if (saved.activeSlide) appState.activeSlide = saved.activeSlide;
+            if (Array.isArray(saved.rehearsed)) appState.rehearsed = saved.rehearsed;
+          }
+        } catch (err) {
+          /* Use defaults */
+        }
+      }
+
+      document.documentElement.lang = appState.lang === `en` ? `en` : `uk`;
+      document.body.setAttribute(`data-lang`, appState.lang);
+      document.body.setAttribute(`data-view`, appState.view);
+
+      [`dual`, `ua`, `en`].forEach(key => {
+        const btn = document.getElementById(`lang-btn-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === appState.lang);
+      });
+      [`stream`, `deck`].forEach(key => {
+        const btn = document.getElementById(`view-btn-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === appState.view);
+      });
+      const sel = document.getElementById(`block-filter-select`);
+      if (sel) sel.value = appState.block;
+
+      renderAllSlides();
+
+      document.addEventListener(`keydown`, function(e) {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ``;
+        if (tag === `input` || tag === `select` || tag === `textarea`) return;
+        if (e.key === `ArrowRight`) {
+          stepSlide(1);
+        } else if (e.key === `ArrowLeft`) {
+          stepSlide(-1);
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
